@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from "react-router-dom";
+import { DataGraph } from "./components/dataGraph";
 
-export default function App() {
+export function App() {
   const aside: HTMLElement | null = null;
   const openButton: HTMLButtonElement | null = null;
   const closeBtn: HTMLButtonElement | null = null;
@@ -50,53 +51,58 @@ export default function App() {
         </nav>
       </aside>
 
-      <header className="flex h-min p-2 w-full border md:col-start-2">
-        <button
-          id="button-aside"
-          type="button"
-          className="my-auto p-2 w-min h-min border md:hidden"
-          onClick={() => AsideOpen(true)}
-          ref={openButton}
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
+      <div className="flex flex-col gap-y-8">
+        <header className="flex h-min p-2 w-full border md:col-start-2">
+          <button
+            id="button-aside"
+            type="button"
+            className="my-auto p-2 w-min h-min border md:hidden"
+            onClick={() => AsideOpen(true)}
+            ref={openButton}
           >
-            <rect x="3" y="4" width="20" height="18" rx="2" />
-            <line x1="15" y1="4" x2="15" y2="22" />
-          </svg>
-        </button>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="20" height="18" rx="2" />
+              <line x1="15" y1="4" x2="15" y2="22" />
+            </svg>
+          </button>
 
-        <h1 className="text-4xl indent-1 p-2 m-2 border">Pipeline</h1>
-        <nav className="flex flex-wrap gap-4 border p-2 my-auto h-max">
-          <Link to="/">Главная</Link>
-          <Link to="/jobs">Отклики</Link>
-          <Link to="/freelance">Фриланс</Link>
-        </nav>
-        <Routes>
-          <Route path="/" element={<></>} />
-          <Route
-            path="/jobs"
-            element={
-              <>
-                <p>Страница откликов</p>
-              </>
-            }
-          />
-          <Route
-            path="/freelance"
-            element={
-              <>
-                <p>Страница фриланса</p>
-              </>
-            }
-          />
-        </Routes>
-      </header>
+          <h1 className="text-4xl indent-1 p-2 m-2 border">Pipeline</h1>
+          <nav className="flex flex-wrap gap-4 border p-2 my-auto h-max">
+            <Link to="/">Главная</Link>
+            <Link to="/jobs">Отклики</Link>
+            <Link to="/freelance">Фриланс</Link>
+          </nav>
+        </header>
+
+        <main className="aspect-square min-w-full max-h-full col-start-2 row-start-1 p-4">
+          <Routes>
+            <Route path="/" element={<DataGraph />} />
+            <Route
+              path="/jobs"
+              element={
+                <>
+                  <p>Страница откликов</p>
+                </>
+              }
+            />
+            <Route
+              path="/freelance"
+              element={
+                <>
+                  <p>Страница фриланса</p>
+                </>
+              }
+            />
+          </Routes>
+        </main>
+      </div>
     </>
   );
 }
