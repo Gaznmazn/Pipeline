@@ -1,1 +1,106 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-c1: var(--c1);
+  --color-c2: var(--c2);
+  --radius-theme: var(--radius);
+}
+
+:root,
+[data-theme="mint-office"] {
+  --bg: #f3f7f7;
+  --surface: #ffffff;
+  --border: #d8e3e4;
+  --text: #13242b;
+  --muted: #566a72;
+  --primary: #0f766e;
+  --on-primary: #ffffff;
+  --accent: #0ea5e9;
+  --success: #15803d;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --c1: #0f766e;
+  --c2: #0ea5e9;
+  --c3: #64748b;
+  --c4: #2dd4bf;
+  --c5: #f59e0b;
+  --radius: 8px;
+  --font-body: "Inter", sans-serif;
+  --font-head: "Inter", sans-serif;
+}
+/*
+[data-theme="peach-cocoa"] {
+  --bg: #fff4e8;
+  --surface: #fffcf8;
+  --border: #f0dcc6;
+  --text: #3b2a21;
+  --muted: #7a6153;
+  --primary: #c65a20;
+  --on-primary: #ffffff;
+  --accent: #f2b33d;
+  --success: #5e9b63;
+  --warn: #d98e04;
+  --danger: #c94a55;
+  --c1: #c65a20;
+  --c2: #f2b33d;
+  --c3: #e58f9b;
+  --c4: #8db38b;
+  --c5: #a67cb5;
+  --radius: 20px;
+  --font-body: "Nunito", sans-serif;
+  --font-head: "Nunito", sans-serif;
+}
+
+[data-theme="ink-brass"] {
+  --bg: #f2eee6;
+  --surface: #faf8f3;
+  --border: #dad1c2;
+  --text: #25221e;
+  --muted: #675f54;
+  --primary: #2e4a62;
+  --on-primary: #ffffff;
+  --accent: #b7791f;
+  --success: #3f7d58;
+  --warn: #b7791f;
+  --danger: #a94442;
+  --c1: #2e4a62;
+  --c2: #b7791f;
+  --c3: #7c8f7a;
+  --c4: #8c5e58;
+  --c5: #8fa3b5;
+  --radius: 6px;
+  --font-body: "Inter", sans-serif;
+  --font-head: "Lora", serif;
+}
+
+[data-theme="candy-sky"] {
+  --bg: #f1f7ff;
+  --surface: #ffffff;
+  --border: #d3e4fb;
+  --text: #1a1d3a;
+  --muted: #5a6285;
+  --primary: #5b5bd6;
+  --on-primary: #ffffff;
+  --accent: #ff6fae;
+  --success: #12a87a;
+  --warn: #f5a300;
+  --danger: #e5484d;
+  --c1: #5b5bd6;
+  --c2: #ff6fae;
+  --c3: #22c7e8;
+  --c4: #a3e635;
+  --c5: #ffd23f;
+  --radius: 16px;
+  --font-body: "Manrope", sans-serif;
+  --font-head: "Manrope", sans-serif;
+}
+*/
