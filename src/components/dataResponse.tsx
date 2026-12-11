@@ -12,7 +12,7 @@ export function DataResponse() {
   return (
     <>
       <article className="border bg-surface rounded-2xl border-border w-max h-min p-2">
-        <div className="min-h-56 border rounded-2xl border-border rounded-e-theme aspect-video p-4">
+        <div className="min-h-38 border rounded-2xl border-border rounded-e-theme aspect-video p-4">
           <ResponsiveContainer>
             <LineChart data={dataFrelance}>
               <XAxis dataKey="date" fill="var(--muted)" />

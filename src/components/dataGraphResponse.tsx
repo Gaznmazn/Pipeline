@@ -12,10 +12,17 @@ export function DataGraphResponse() {
   return (
     <>
       <article className="border rounded-2xl w-max bg-surface border-border h-min p-2">
-        <div className="min-h-56 border rounded-2xl border-border rounded-e-theme aspect-video ">
+        <div className="min-h-38 border rounded-2xl border-border rounded-e-theme aspect-video ">
           <ResponsiveContainer>
             <PieChart data={dataResponse}>
-              <Legend />
+              <Legend
+                layout="vertical"
+                align="right"
+                verticalAlign="middle"
+                iconType="circle"
+                iconSize={8}
+                wrapperStyle={{ fontSize: "12px" }}
+              />
               <Pie
                 strokeWidth="2"
                 type="monotone"

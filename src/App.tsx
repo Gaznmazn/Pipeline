@@ -2,6 +2,8 @@ import { Link, Route, Routes } from "react-router-dom";
 import { DataGraphResponse } from "./components/dataGraphResponse";
 import { DataFreelance } from "./components/dataFreelance";
 import { DataResponse } from "./components/dataResponse";
+import { JobsResponse } from "./pages/JobsResponse";
+import { FreelanceOrders } from "./pages/Freelance";
 import { useRef } from "react";
 
 export function App() {
@@ -105,17 +107,31 @@ export function App() {
             <Route
               path="/jobs"
               element={
-                <>
-                  <p>Страница откликов</p>
-                </>
+                <div className="flex flex-col gap-y-10 md:grid md:grid-cols-[80%,20%] md:gap-x-20">
+                  <div className="col-start-1 flex flex-col ">
+                    <JobsResponse />
+                  </div>
+                  <div className="col-start-2 flex flex-col self-center gap-6  md:self-auto">
+                    <DataGraphResponse />
+                    <DataResponse />
+                    <DataFreelance />
+                  </div>
+                </div>
               }
             />
             <Route
               path="/freelance"
               element={
-                <>
-                  <p>Страница фриланса</p>
-                </>
+                <div className="flex flex-col gap-y-10 md:grid md:grid-cols-[80%,20%] md:gap-x-20">
+                  <div className="flex flex-col ">
+                    <FreelanceOrders />
+                  </div>
+                  <div className="col-start-2 flex flex-col self-center gap-6 md:self-auto">
+                    <DataGraphResponse />
+                    <DataResponse />
+                    <DataFreelance />
+                  </div>
+                </div>
               }
             />
           </Routes>
