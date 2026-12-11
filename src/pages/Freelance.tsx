@@ -10,7 +10,7 @@ export function FreelanceOrders() {
   }
   // const [store, setStore] = useState<Array<Company>>([]);
   const [companySearch, setCompanySearch] = useState<Orders>({
-    id: `${crypto.randomUUID}`,
+    id: crypto.randomUUID(),
     title: "",
     dateSearch: "",
     statusSearch: "",
