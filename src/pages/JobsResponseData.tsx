@@ -40,13 +40,15 @@ export function JobsResponseData() {
             placeholder="Дата заявки"
             className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
           />
-          <input
-            type="text"
+          <select
             value={element.statusSearch}
             onChange={(e) => update(element.id, "statusSearch", e.target.value)}
-            placeholder="Статус"
             className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
-          />
+          >
+            <option>В ожидании</option>
+            <option>Провалено</option>
+            <option>Успех</option>
+          </select>
         </li>
       ))}
     </ul>

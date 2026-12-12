@@ -1,14 +1,28 @@
 import { ResponsiveContainer, PieChart, Pie, Legend, Cell } from "recharts";
-
-const dataResponse = [
-  { name: "Успешные", value: 15 },
-  { name: "В ожидании", value: 5 },
-  { name: "Проваленные", value: 30 },
-];
+import { JobsResponseStore } from "../stores/JobsResponse";
+import { useEffect } from "react";
 
 const COLOR = ["var(--success)", "var(--warn)", "var(--danger)"];
 
 export function DataGraphResponse() {
+  const store = JobsResponseStore((s) => s.response);
+  useEffect(() => {}, [store]);
+
+  const dataResponse = [
+    {
+      name: "Успешные",
+      value: store.filter((item) => item.statusSearch === "Успех").length,
+    },
+    {
+      name: "В ожидании",
+      value: store.filter((item) => item.statusSearch === "В ожидании").length,
+    },
+    {
+      name: "Проваленные",
+      value: store.filter((item) => item.statusSearch === "Провалено").length,
+    },
+  ];
+
   return (
     <>
       <article className="border rounded-2xl w-max bg-surface border-border h-min p-2">

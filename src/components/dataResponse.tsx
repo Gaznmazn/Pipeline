@@ -1,21 +1,30 @@
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis } from "recharts";
-
-const dataFrelance = [
-  { date: "6 дек", countResponse: 7 },
-  { date: "7 дек", countResponse: 10 },
-  { date: "8 дек", countResponse: 4 },
-  { date: "9 дек", countResponse: 0 },
-  { date: "10 дек", countResponse: 9 },
-];
+import { JobsResponseStore } from "../stores/JobsResponse";
+import { useEffect } from "react";
+import type { Company } from "../types/types";
 
 export function DataResponse() {
+  const store = JobsResponseStore((s) => s.response);
+
+  useEffect(() => {}, [store]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const counts = store.reduce((acc: any, item: Company) => {
+    acc[item.dateSearch] = (acc[item.dateSearch] || 0) + 1;
+    return acc;
+  }, {});
+
+  const dataDate = Object.entries(counts).map(([date, countResponse]) => ({
+    date,
+    countResponse,
+  }));
+
   return (
     <>
       <article className="border bg-surface rounded-2xl border-border w-max h-min p-2">
         <div className="min-h-38 border rounded-2xl border-border rounded-e-theme aspect-video p-4">
           <ResponsiveContainer>
             <LineChart
-              data={dataFrelance}
+              data={dataDate.sort((a, b) => a.date.localeCompare(b.date))}
               margin={{ top: 10, right: 5, left: -35, bottom: -10 }}
             >
               <XAxis dataKey="date" fill="var(--muted)" />

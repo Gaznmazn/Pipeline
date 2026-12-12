@@ -10,7 +10,7 @@ export function JobsResponse() {
       id: crypto.randomUUID(),
       title: "",
       dateSearch: "",
-      statusSearch: "",
+      statusSearch: "В ожидании",
     });
   }
 
@@ -26,7 +26,7 @@ export function JobsResponse() {
             id: crypto.randomUUID(),
             title: "",
             dateSearch: "",
-            statusSearch: "",
+            statusSearch: "В ожидании",
           })
         }
       >
