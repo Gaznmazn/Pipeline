@@ -4,3 +4,11 @@ export interface Company {
   dateSearch: string;
   statusSearch: string;
 }
+
+export interface Orders {
+  id: string;
+  title: string;
+  dateOrder: string;
+  statusOrder: string;
+  profit: number | string;
+}

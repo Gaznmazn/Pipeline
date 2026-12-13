@@ -1,0 +1,63 @@
+import { useEffect } from "react";
+import { FreelanceStore } from "../stores/FreelanceOrders";
+import type { Orders } from "../types/types";
+
+export function FreelanceOrdersData() {
+  const store = FreelanceStore((s) => s.response);
+
+  useEffect(() => {}, [store]);
+
+  const update = <K extends keyof Orders>(
+    id: string,
+    key: K,
+    value: string | number,
+  ) => {
+    FreelanceStore.setState((state) => ({
+      response: state.response.map((item) =>
+        item.id === id ? { ...item, [key]: value } : item,
+      ),
+    }));
+  };
+  console.log(store);
+  return (
+    <ul className="flex flex-col gap-4">
+      {store.map((element) => (
+        <li
+          className="border border-border rounded-2xl flex flex-wrap gap-2 justify-evenly p-2"
+          key={element.id}
+        >
+          <input
+            type="text"
+            value={element.title}
+            onChange={(e) => update(element.id, "title", e.target.value)}
+            placeholder="Заказчик"
+            className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
+          />
+          <input
+            type="text"
+            value={element.dateOrder}
+            onChange={(e) => update(element.id, "dateOrder", e.target.value)}
+            placeholder="Дата заявки"
+            className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
+          />
+          <select
+            value={element.statusOrder}
+            onChange={(e) => update(element.id, "statusOrder", e.target.value)}
+            className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
+          >
+            <option>В разработке</option>
+            <option>Выполнено</option>
+          </select>
+          <input
+            type="number"
+            min={0}
+            value={element.profit}
+            onChange={(e) => update(element.id, "profit", +e.target.value)}
+            placeholder="Заработок"
+            className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}

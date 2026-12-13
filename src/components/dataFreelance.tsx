@@ -1,14 +1,23 @@
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis } from "recharts";
-
-const dataFreelance = [
-  { date: "6 дек", totalProfit: 5000, countOrder: 3 },
-  { date: "7 дек", totalProfit: 4500, countOrder: 5 },
-  { date: "8 дек", totalProfit: 15000, countOrder: 4 },
-  { date: "9 дек", totalProfit: 500, countOrder: 1 },
-  { date: "10 дек", totalProfit: 600, countOrder: 2 },
-];
+import { FreelanceStore } from "../stores/FreelanceOrders";
+import { useEffect } from "react";
 
 export function DataFreelance() {
+  const store = FreelanceStore((s) => s.response);
+  useEffect(() => {}, [store]);
+  const uniqueDates = [...new Set(store.map((order) => order.dateOrder))];
+
+  const profitByDate = store.reduce<Record<string, number>>((acc, order) => {
+    acc[order.dateOrder] =
+      (acc[order.dateOrder] ?? 0) + (order.profit ? +order.profit : 0);
+    return acc;
+  }, {});
+
+  const dataFreelance = uniqueDates.map((date) => ({
+    date,
+    totalProfit: profitByDate[date] ?? 0,
+  }));
+
   return (
     <>
       <article className="border bg-surface rounded-2xl border-border w-max h-min p-2">
