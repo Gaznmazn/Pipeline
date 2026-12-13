@@ -4,7 +4,6 @@ import type { Orders } from "../types/types";
 
 export function FreelanceOrdersData() {
   const store = FreelanceStore((s) => s.response);
-
   useEffect(() => {}, [store]);
 
   const update = <K extends keyof Orders>(
@@ -18,7 +17,7 @@ export function FreelanceOrdersData() {
       ),
     }));
   };
-  console.log(store);
+
   return (
     <ul className="flex flex-col gap-4">
       {store.map((element) => (
@@ -56,6 +55,24 @@ export function FreelanceOrdersData() {
             placeholder="Заработок"
             className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
           />
+          <button
+            type="button"
+            onClick={() => FreelanceStore.getState().remove(element)}
+          >
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
         </li>
       ))}
     </ul>

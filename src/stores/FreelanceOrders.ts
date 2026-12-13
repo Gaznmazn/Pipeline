@@ -4,19 +4,19 @@ import type { Orders } from "../types/types";
 
 interface Freelance {
   response: Array<Orders>;
-  add: (company: Orders) => void;
-  remove: (company: Orders) => void;
+  add: (order: Orders) => void;
+  remove: (order: Orders) => void;
 }
 
 export const FreelanceStore = create<Freelance>()(
   persist(
     (set) => ({
       response: [],
-      add: (company) =>
-        set((state) => ({ response: [...state.response, company] })),
-      remove: (company) =>
+      add: (order) =>
+        set((state) => ({ response: [...state.response, order] })),
+      remove: (order) =>
         set((state) => ({
-          response: state.response.filter((c) => c !== company),
+          response: state.response.filter((c) => c !== order),
         })),
     }),
     { name: "FreelanceStore" },

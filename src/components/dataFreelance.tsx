@@ -24,7 +24,7 @@ export function DataFreelance() {
         <div className="min-h-38 border rounded-2xl border-border rounded-e-theme aspect-video p-4">
           <ResponsiveContainer>
             <BarChart
-              data={dataFreelance}
+              data={dataFreelance.sort((a, b) => a.date.localeCompare(b.date))}
               margin={{ top: 10, right: 5, left: -10, bottom: -10 }}
             >
               <XAxis dataKey="date" fill="var(--muted)" />
