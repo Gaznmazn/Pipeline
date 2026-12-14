@@ -42,7 +42,7 @@ export function FreelanceOrdersData() {
           <select
             value={element.statusOrder}
             onChange={(e) => update(element.id, "statusOrder", e.target.value)}
-            className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
+            className="my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
           >
             <option>В разработке</option>
             <option>Выполнено</option>
@@ -57,6 +57,7 @@ export function FreelanceOrdersData() {
           />
           <button
             type="button"
+            className="transition hover:bg-black/10 border border-border rounded-2xl p-2"
             onClick={() => FreelanceStore.getState().remove(element)}
           >
             <svg

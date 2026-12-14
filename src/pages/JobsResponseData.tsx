@@ -43,7 +43,7 @@ export function JobsResponseData() {
           <select
             value={element.statusSearch}
             onChange={(e) => update(element.id, "statusSearch", e.target.value)}
-            className="indent-2 my-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
+            className=" m-auto border bg-surface border-primary rounded-2xl p-2 outline-none focus:scale-110 transition-all"
           >
             <option>В ожидании</option>
             <option>Провалено</option>
@@ -51,6 +51,7 @@ export function JobsResponseData() {
           </select>
           <button
             type="button"
+            className="transition hover:bg-black/10 border border-border rounded-2xl p-2"
             onClick={() => JobsResponseStore.getState().remove(element)}
           >
             <svg

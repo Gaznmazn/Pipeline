@@ -25,9 +25,14 @@ export function DataResponse() {
           <ResponsiveContainer>
             <LineChart
               data={dataDate.sort((a, b) => a.date.localeCompare(b.date))}
-              margin={{ top: 10, right: 5, left: -35, bottom: -10 }}
+              margin={{ top: 10, right: 25, left: -35, bottom: -5 }}
             >
-              <XAxis dataKey="date" fill="var(--muted)" />
+              <XAxis
+                dataKey="date"
+                fill="var(--muted)"
+                interval={0}
+                tick={{ fontSize: 10 }}
+              />
               <YAxis fill="var(--muted)" />
               <Line dataKey="countResponse" fill="var(--c2)"></Line>
             </LineChart>

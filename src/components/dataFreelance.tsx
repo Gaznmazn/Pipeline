@@ -27,7 +27,12 @@ export function DataFreelance() {
               data={dataFreelance.sort((a, b) => a.date.localeCompare(b.date))}
               margin={{ top: 10, right: 5, left: -10, bottom: -10 }}
             >
-              <XAxis dataKey="date" fill="var(--muted)" />
+              <XAxis
+                dataKey="date"
+                fill="var(--muted)"
+                interval={0}
+                tick={{ fontSize: 10 }}
+              />
               <YAxis fill="var(--muted)" />
               <Bar dataKey="totalProfit" fill="var(--c1)"></Bar>
             </BarChart>

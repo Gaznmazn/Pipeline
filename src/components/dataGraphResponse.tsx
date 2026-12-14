@@ -28,17 +28,19 @@ export function DataGraphResponse() {
       <article className="border rounded-2xl w-max bg-surface border-border h-min p-2">
         <div className="min-h-38 border rounded-2xl border-border rounded-e-theme aspect-video ">
           <ResponsiveContainer>
-            <PieChart data={dataResponse}>
+            <PieChart
+              data={dataResponse}
+              margin={{ top: 20, right: -8.5, bottom: 20, left: 20 }}
+            >
               <Legend
                 layout="vertical"
                 align="right"
-                verticalAlign="middle"
                 iconType="circle"
-                iconSize={8}
+                iconSize={6}
                 wrapperStyle={{ fontSize: "12px" }}
               />
               <Pie
-                strokeWidth="2"
+                strokeWidth="1"
                 type="monotone"
                 dataKey="value"
                 name="name"
